@@ -72,6 +72,7 @@ nav a:hover,nav a[aria-current]{text-decoration:underline;text-underline-offset:
 .zoomed .pin{cursor:zoom-out}
 .pin path{fill:#fff;stroke:#1c1a13;stroke-width:1}
 .pin circle{fill:#1c1a13}
+.muted .pin path{fill:#a8a08b}
 .pin line{stroke:#1c1a13;stroke-width:1.2;visibility:hidden}
 .pin text{font-size:14px;font-weight:600;fill:#fff;stroke:#1c1a13;stroke-width:3.5px;stroke-linejoin:round;paint-order:stroke;visibility:hidden}
 .pin .on{visibility:visible}

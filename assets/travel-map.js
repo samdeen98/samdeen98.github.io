@@ -53,10 +53,9 @@
     shapes.setAttribute('transform', `translate(${width / 2 - view.x * view.k} ${height / 2 - view.y * view.k}) scale(${view.k})`);
     const size = active ? (width < 560 && active.pins.length > 8 ? 0.7 : 1.15) : Math.max(0.42, Math.min(0.6, width / 1900));
     for (const c of countries) {
-      if (active && c !== active) continue;
       for (const m of c.marks) {
         m.g.setAttribute('transform', `translate(${sx(m.x)} ${sy(m.y)})`);
-        m.mark.setAttribute('transform', `scale(${size})`);
+        m.mark.setAttribute('transform', `scale(${active && c !== active ? size * 0.8 : size})`);
       }
     }
   };
@@ -108,8 +107,10 @@
     tip.hidden = true;
     for (const c of countries) {
       c.shape.classList.toggle('active', c === active);
-      c.group.style.display = !active || c === active ? '' : 'none';
+      // Other countries' pins stay on the map, muted, when they fall inside the frame.
+      c.group.classList.toggle('muted', !!active && c !== active);
     }
+    if (active) pinLayer.append(active.group); // drawn on top
     back.hidden = !active;
     status.textContent = active
       ? `${active.name}: ${active.pins.map((p) => p[0]).join(active.pins.some((p) => p[0].includes(',')) ? '; ' : ', ')}`
