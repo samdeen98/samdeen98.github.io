@@ -88,8 +88,15 @@ h2 + .split{margin-top:clamp(36px,4.5vw,64px)}
 .roles .role{margin-bottom:8px}
 .big{font-size:clamp(19px,1.75vw,24px);line-height:1.4;margin-top:22px;max-width:27em}
 
-.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(40px,8vw,140px);align-items:center;padding-top:0}
-.story img{display:block;width:auto;height:290px;border-radius:8px}
+/* About page: every section runs the full width of the screen */
+.wide{--gutter:max(3vw,20px)}
+.wide .band{padding-top:clamp(56px,6.5vw,112px);padding-bottom:clamp(56px,6.5vw,112px)}
+.wide .big{max-width:none;font-size:clamp(20px,2vw,34px);line-height:1.38}
+.wide .travel-head p{max-width:none}
+.soft{background:#f3f3f1}
+.story{display:flex;justify-content:space-between;align-items:center;gap:48px clamp(40px,6vw,120px)}
+.story>div{flex:1}
+.story img{display:block;flex:none;width:auto;height:290px;border-radius:8px}
 
 .rows{padding-bottom:0}
 .rows>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px clamp(40px,8vw,140px);padding:32px 0;border-top:1px solid #444}
@@ -119,9 +126,10 @@ h2 + .split{margin-top:clamp(36px,4.5vw,64px)}
   .top{grid-template-columns:auto auto;justify-content:space-between;min-height:64px;gap:12px}
   html{scroll-padding-top:64px}
   .top .btn{display:none}
+  .story{flex-direction:column;align-items:flex-start}
   .travel-head{grid-template-columns:minmax(0,1fr)}
   .map{aspect-ratio:auto;height:clamp(300px,72vw,560px);margin-top:32px}
-  .panel,.split,.story,.projects li,.rows>div{grid-template-columns:minmax(0,1fr)}
+  .panel,.split,.projects li,.rows>div{grid-template-columns:minmax(0,1fr)}
   .fig:empty{display:none}
 }
 @media(max-width:560px){

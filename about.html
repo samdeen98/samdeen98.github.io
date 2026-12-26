@@ -14,7 +14,7 @@
   <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body class="wide">
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <a class="brand" href="index.html">Shukran Amdeen</a>
@@ -42,15 +42,14 @@
       <p id="map-status" class="sr" role="status"></p>
     </section>
 
-    <section class="band split">
-      <div>
-        <h2>Giving back</h2>
-        <p class="big">I’m a board member at SPACE, a nonprofit focused on empowering underrepresented professionals.</p>
-      </div>
-      <div>
-        <h2>Studying abroad</h2>
-        <p class="big">During my MBA I joined a global exchange at the Stockholm School of Economics, studying innovation and entrepreneurship.</p>
-      </div>
+    <section class="band" aria-labelledby="giving">
+      <h2 id="giving">Giving back</h2>
+      <p class="big">I’m a board member at SPACE, a nonprofit focused on empowering underrepresented professionals.</p>
+    </section>
+
+    <section class="band soft" aria-labelledby="abroad">
+      <h2 id="abroad">Studying abroad</h2>
+      <p class="big">During my MBA I joined a global exchange at the Stockholm School of Economics, studying innovation and entrepreneurship.</p>
     </section>
 
     <section class="band story" aria-labelledby="dream">
