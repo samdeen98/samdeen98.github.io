@@ -11,20 +11,19 @@
   const root = document.getElementById('travel-map');
   const status = document.getElementById('map-status');
   const back = document.getElementById('map-back');
-  const list = document.getElementById('map-list');
   const tip = document.getElementById('map-tip');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-  const svg = el('svg', { 'aria-hidden': 'true' }, root);
+  const svg = el('svg', { role: 'group', 'aria-label': 'World map of places I’ve travelled' }, root);
   const shapes = el('g', {}, svg);
   el('path', { d: land, class: 'land' }, shapes);
   const pinLayer = el('g', {}, svg);
   const PIN = 'M0 0C-2-5-7-8-7-14a7 7 0 0 1 14 0C7-8 2-5 0 0z';
 
   countries.forEach((c, i) => {
-    c.shape = el('path', { d: c.d, class: 'visited' }, shapes);
+    c.shape = el('path', { d: c.d, class: 'visited', tabindex: 0, role: 'button', 'aria-label': c.name }, shapes);
     c.shape.dataset.i = i;
-    c.group = el('g', {}, pinLayer);
+    c.group = el('g', { 'aria-hidden': 'true' }, pinLayer);
     c.marks = c.pins.map(([name, x, y]) => {
       const g = el('g', { class: 'pin' }, c.group);
       g.dataset.i = i;
@@ -36,7 +35,6 @@
       text.textContent = name;
       return { x, y, g, line, mark, text };
     });
-    c.button = list.children[i].firstElementChild;
   });
 
   let width = 0, height = 0, view = null, active = null, frame = 0;
@@ -67,12 +65,13 @@
   const placeLabels = () => {
     const pins = active.marks.map((m) => ({ m, x: sx(m.x), y: sy(m.y) }));
     const taken = pins.map(({ x, y }) => width < 560 && active.pins.length > 8 ? [x - 5, y - 15, x + 5, y] : [x - 8, y - 25, x + 8, y + 1]);
+    if (width) taken.push([width - back.offsetWidth - 20, height - back.offsetHeight - 20, width, height]);
     const free = (b) => b[0] > 4 && b[1] > 4 && b[2] < width - 4 && b[3] < height - 4 &&
       !taken.some((t) => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1]);
     // Crowded pins choose first.
     const near = (p) => Math.min(1e9, ...pins.filter((q) => q !== p).map((q) => Math.hypot(p.x - q.x, p.y - q.y)));
     pins.sort((a, b) => near(b) - near(a)).reverse();
-    // Small screens skip names that would need a long line; the caption lists every city.
+    // Small screens skip names that would need a long line; tapping the pin shows them.
     const reach = width < 560 ? [12, 20] : [12, 24, 38, 54, 72, 92];
     for (const { m, x, y } of pins) {
       const w = m.text.getComputedTextLength(), h = width < 560 ? 14 : 17;
@@ -110,12 +109,12 @@
     for (const c of countries) {
       c.shape.classList.toggle('active', c === active);
       c.group.style.display = !active || c === active ? '' : 'none';
-      c.button.setAttribute('aria-pressed', String(c === active));
     }
     back.hidden = !active;
     status.textContent = active
       ? `${active.name}: ${active.pins.map((p) => p[0]).join(active.pins.some((p) => p[0].includes(',')) ? '; ' : ', ')}`
-      : 'Select a country to see where I’ve been.';
+      : 'World map';
+    svg.style.cursor = '';
     clearLabels();
     if (!width) return;
     const from = view, to = target();
@@ -134,29 +133,53 @@
   };
 
   const countryAt = (e) => {
-    const hit = e.target.closest?.('[data-i]');
-    return hit ? countries[hit.dataset.i] : null;
+    // The country under the pointer wins over a neighbour's pin drawn on top of it.
+    const hit = document.elementsFromPoint(e.clientX, e.clientY).find((n) => n.classList.contains('visited')) ??
+      e.target.closest?.('[data-i]');
+    if (hit) return countries[hit.dataset.i];
+    // Small countries are hard to hit, so a near miss counts for the closest pin.
+    return nearest(e, countries, 20)?.c ?? null;
+  };
+  const nearest = (e, from, reach) => {
+    const r = root.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    let best = null;
+    for (const c of from) for (const m of c.marks) {
+      const d = Math.hypot(sx(m.x) - x, sy(m.y) - 8 - y);
+      if (d < (best?.d ?? reach)) best = { c, m, d };
+    }
+    return best;
+  };
+  const showTip = (text, x, y) => {
+    tip.textContent = text;
+    tip.hidden = false;
+    tip.style.left = `${Math.max(6, Math.min(width - tip.offsetWidth - 6, x))}px`;
+    tip.style.top = `${Math.max(6, Math.min(height - tip.offsetHeight - 6, y))}px`;
   };
   svg.addEventListener('click', (e) => {
-    if (active) return go(null);
+    if (active) {
+      const near = nearest(e, [active], 14);
+      if (near && !near.m.text.classList.contains('on')) return showTip(near.m.text.textContent, sx(near.m.x) + 10, sy(near.m.y) - 46);
+      return go(null);
+    }
     const c = countryAt(e);
     if (c) go(c);
   });
   svg.addEventListener('pointermove', (e) => {
-    const c = !active && e.pointerType === 'mouse' ? countryAt(e) : null;
-    tip.hidden = !c;
-    if (!c) return;
+    if (active || e.pointerType !== 'mouse') return;
+    const c = countryAt(e);
+    svg.style.cursor = c ? 'pointer' : '';
+    if (!c) { tip.hidden = true; return; }
     const r = root.getBoundingClientRect();
-    tip.textContent = c.name;
-    tip.style.left = `${Math.min(r.width - 170, e.clientX - r.left + 14)}px`;
-    tip.style.top = `${e.clientY - r.top + 14}px`;
+    showTip(c.name, e.clientX - r.left + 14, e.clientY - r.top + 14);
   });
-  svg.addEventListener('pointerleave', () => { tip.hidden = true; });
-  countries.forEach((c) => c.button.addEventListener('click', () => {
-    go(c === active ? null : c);
-    if (root.getBoundingClientRect().top < 64) root.scrollIntoView({ block: 'start' });
-  }));
-  back.addEventListener('click', () => { const c = active; go(null); c?.button.focus({ preventScroll: true }); });
+  svg.addEventListener('pointerleave', () => { if (!active) tip.hidden = true; });
+  svg.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    const c = countries[e.target.dataset.i];
+    if (c) go(c === active ? null : c);
+  });
+  back.addEventListener('click', () => { const c = active; go(null); c?.shape.focus({ preventScroll: true }); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && active) go(null); });
 
   new ResizeObserver(() => {
