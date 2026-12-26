@@ -37,11 +37,6 @@ nav a:hover,nav a[aria-current]{text-decoration:underline;text-underline-offset:
 .hero{display:grid;justify-items:center;align-content:center;gap:28px;text-align:center;min-height:min(calc(100svh - 80px),760px);padding:56px var(--gutter) 88px}
 .hero.short{min-height:min(52svh,440px)}
 .lede{font-size:clamp(18px,1.55vw,22px);line-height:1.4;max-width:31em;text-wrap:balance}
-.logos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px 52px;margin:14px 0 18px}
-.logos img{display:block;width:auto}
-.bcg{height:46px}
-.booth{height:50px}
-
 .panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(40px,8vw,140px);align-items:center}
 .panel + .panel{margin-top:clamp(72px,8.5vw,128px)}
 .panel h2 + p{margin-top:22px;max-width:34em;font-weight:500}
@@ -93,6 +88,9 @@ h2 + .split{margin-top:clamp(36px,4.5vw,64px)}
 .roles .role{margin-bottom:8px}
 .big{font-size:clamp(19px,1.75vw,24px);line-height:1.4;margin-top:22px;max-width:27em}
 
+.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(40px,8vw,140px);align-items:center;padding-top:0}
+.story img{display:block;width:100%;max-width:540px;height:auto;border-radius:8px}
+
 .rows{padding-bottom:0}
 .rows>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px clamp(40px,8vw,140px);padding:32px 0;border-top:1px solid #444}
 .rows p{line-height:1.6;align-self:center}
@@ -123,17 +121,14 @@ h2 + .split{margin-top:clamp(36px,4.5vw,64px)}
   .top .btn{display:none}
   .travel-head{grid-template-columns:minmax(0,1fr)}
   .map{aspect-ratio:auto;height:clamp(300px,72vw,560px);margin-top:32px}
-  .panel,.split,.projects li,.rows>div{grid-template-columns:minmax(0,1fr)}
+  .panel,.split,.story,.projects li,.rows>div{grid-template-columns:minmax(0,1fr)}
   .fig:empty{display:none}
 }
 @media(max-width:560px){
   .brand{font-size:16px}
   nav{gap:13px}
   nav a{font-size:12.5px}
-  .logos{gap:20px 32px}
   .pin text{font-size:12px;stroke-width:3px}
-  .bcg{height:36px}
-  .booth{height:38px}
   .langs{grid-template-columns:minmax(0,1fr);gap:18px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
