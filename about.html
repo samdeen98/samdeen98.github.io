@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://samdeen98.github.io/about.html">
   <link rel="canonical" href="https://samdeen98.github.io/about.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -23,17 +23,25 @@
       <a href="portfolio.html">Portfolio</a>
       <a href="about.html" aria-current="page">About me</a>
     </nav>
+    <a class="btn small" href="#contact">Get in touch</a>
   </header>
   <main id="main">
-    <section class="hero coast">
-      <div class="hero-text">
-        <h1>Outside of work</h1>
-        <p class="lede">I love to travel. I’ve been to 25 countries so far, and most recently drove across Bosnia and Croatia.</p>
-      </div>
-      <img src="assets/coast.svg" alt="Illustration of a red car on a winding coastal road above the sea, with mountains and red-roofed houses">
+    <section class="hero short">
+      <h1>Outside of work</h1>
+      <p class="lede">Travel, languages and giving back.</p>
     </section>
 
-    <section class="band split even">
+    <section class="band olive" aria-label="Travel">
+      <div class="panel">
+        <div>
+          <h2>On the road</h2>
+          <p>I love to travel. Most recently, I drove across Bosnia and Croatia.</p>
+        </div>
+        <p class="card clay"><b>25</b> countries so far</p>
+      </div>
+    </section>
+
+    <section class="band split">
       <div>
         <h2>Giving back</h2>
         <p class="big">I’m a board member at SPACE, a nonprofit focused on empowering underrepresented professionals.</p>
@@ -46,7 +54,7 @@
 
     <!-- To add hobbies, copy the section above and change its headings and text. -->
 
-    <section class="band red" aria-labelledby="languages">
+    <section class="band dark" aria-labelledby="languages">
       <h2 id="languages">Languages</h2>
       <ul class="langs">
         <li><b>English</b> Native</li>
@@ -57,11 +65,10 @@
   </main>
   <footer class="band contact" id="contact">
     <h2>Let’s talk</h2>
-    <p>Hiring for a role where data, AI and business strategy meet? I’d like to hear about it.</p>
-    <p><a class="btn light" href="mailto:samdeen@Alumni.ChicagoBooth.edu">Email me</a></p>
+    <div class="ask"><a class="btn" href="mailto:samdeen@Alumni.ChicagoBooth.edu">Email me</a>
+      <p>Hiring for a role where data, AI and business strategy meet? I’d like to hear about it.</p></div>
     <p class="links"><a href="mailto:samdeen@Alumni.ChicagoBooth.edu">samdeen@Alumni.ChicagoBooth.edu</a>
-      <a href="https://github.com/samdeen98">GitHub</a>
-      <span>Chicago, IL</span></p>
+      <a href="https://github.com/samdeen98">GitHub</a></p>
   </footer>
 </body>
 </html>

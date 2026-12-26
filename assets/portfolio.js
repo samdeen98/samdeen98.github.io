@@ -18,5 +18,12 @@
 
   for (const b of buttons) b.addEventListener('click', () => apply(b.dataset.filter));
   bar.hidden = false;
+  // Links such as portfolio.html#ai open with that filter on.
+  const fromHash = () => {
+    const key = location.hash.slice(1);
+    if (buttons.some((b) => b.dataset.filter === key)) apply(key);
+  };
   apply('all');
+  fromHash();
+  addEventListener('hashchange', fromHash);
 }

@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://samdeen98.github.io/">
   <link rel="canonical" href="https://samdeen98.github.io/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -23,50 +23,62 @@
       <a href="portfolio.html">Portfolio</a>
       <a href="about.html">About me</a>
     </nav>
+    <a class="btn small" href="#contact">Get in touch</a>
   </header>
   <main id="main">
     <section class="hero">
-      <div class="hero-text">
-        <h1>Shukran Amdeen</h1>
-        <p class="lede">I build data and AI systems, and the business strategy that makes them pay off. Former BCG data engineering consultant, Chicago Booth MBA.</p>
-        <p class="actions"><a class="btn" href="portfolio.html">See my work</a> <a class="btn line" href="#contact">Get in touch</a></p>
+      <h1>Shukran Amdeen</h1>
+      <p class="lede">I build data and AI systems, and the business strategy that makes them pay off.</p>
+      <ul class="logos" aria-label="Previously at BCG, MBA from Chicago Booth">
+        <li><img src="assets/logo-bcg.svg" alt="Boston Consulting Group" class="bcg"></li>
+        <li><img src="assets/logo-booth.svg" alt="University of Chicago Booth School of Business" class="booth"></li>
+      </ul>
+      <p class="actions"><a class="btn" href="portfolio.html">See my work</a></p>
+    </section>
+
+    <section class="band olive" aria-label="Expertise">
+      <div class="panel">
+        <div>
+          <h2>Applied AI</h2>
+          <p>I take AI products from first requirements to working tools that teams use.</p>
+          <ul class="checks">
+            <li>Scoping requirements and evaluating LLM capabilities</li>
+            <li>Designing prompt architecture</li>
+            <li>Building evaluation frameworks to guide vendor selection</li>
+          </ul>
+          <p><a class="more" href="portfolio.html#ai">Explore AI work <span aria-hidden="true">→</span></a></p>
+        </div>
+        <p class="card clay"><b>$4M</b> in new business from an AI campaign generation tool</p>
       </div>
-      <img src="assets/skyline.svg" alt="Illustration of the Chicago skyline seen from Lake Michigan, with sailboats">
-    </section>
-
-    <section class="band deep" aria-labelledby="results">
-      <h2 id="results">Results from my work</h2>
-      <dl class="figures">
-        <div><dt>$40M</dt><dd>revenue impact from reallocating digital marketing spend</dd></div>
-        <div><dt>$20M</dt><dd>cost optimization unlocked by a cloud migration strategy</dd></div>
-        <div><dt>$5M</dt><dd>lower annual costs through real-time data quality monitoring</dd></div>
-        <div><dt>$4M</dt><dd>new business from an AI campaign generation tool</dd></div>
-      </dl>
-    </section>
-
-    <section class="band" aria-labelledby="expertise">
-      <h2 id="expertise">What I do</h2>
-      <div class="cols">
+      <div class="panel">
         <div>
-          <h3>Applied AI</h3>
-          <p>I scope AI products, evaluate models and design prompt architecture. At BCG I shipped a campaign generation tool and designed an LLM evaluation framework used to guide vendor selection.</p>
+          <h2>Data engineering</h2>
+          <p>I design the systems that keep data trustworthy, for teams that depend on the numbers being right.</p>
+          <ul class="checks">
+            <li>Real-time quality monitoring and escalation workflows</li>
+            <li>Data tracing and governance</li>
+            <li>Self-serve dashboards and reporting</li>
+          </ul>
+          <p><a class="more" href="portfolio.html#data">Explore data work <span aria-hidden="true">→</span></a></p>
         </div>
-        <div>
-          <h3>Data engineering</h3>
-          <p>I design the systems that keep data trustworthy: quality monitoring, data tracing, governance and self-serve reporting, for teams that depend on the numbers being right.</p>
-        </div>
-        <div>
-          <h3>Strategy and delivery</h3>
-          <p>I translate between executives and engineers. I have advised C-suite leaders on multi-year roadmaps and led a team of 6 through sprint execution.</p>
-        </div>
+        <p class="card blue"><b>$5M</b> lower annual costs from real-time data quality monitoring</p>
       </div>
-      <dl class="facts">
-        <div><dt>Tools</dt><dd>Python, SQL, R, Databricks, Snowflake, dbt, Tableau, Excel, PowerPoint</dd></div>
-        <div><dt>Certifications</dt><dd>Microsoft Certified AI Transformation Leader, Tableau Desktop Certified Associate</dd></div>
-      </dl>
+      <div class="panel">
+        <div>
+          <h2>Strategy and delivery</h2>
+          <p>I translate between executives and engineers, and see the work through.</p>
+          <ul class="checks">
+            <li>Multi-year digital transformation roadmaps</li>
+            <li>Cloud migration and tech stack consolidation</li>
+            <li>Leading teams of analysts and engineers</li>
+          </ul>
+          <p><a class="more" href="portfolio.html#strategy">Explore strategy work <span aria-hidden="true">→</span></a></p>
+        </div>
+        <p class="card sand"><b>$40M</b> in revenue impact from reallocating digital marketing spend</p>
+      </div>
     </section>
 
-    <section class="band sky" aria-labelledby="background">
+    <section class="band" aria-labelledby="background">
       <h2 id="background">Background</h2>
       <div class="split">
         <div>
@@ -86,14 +98,18 @@
         </div>
       </div>
     </section>
+
+    <section class="band dark rows" aria-label="Tools and certifications">
+      <div><h2>Tools</h2><p>Python, SQL, R, Databricks, Snowflake, dbt, Tableau, Excel, PowerPoint</p></div>
+      <div><h2>Certifications</h2><p>Microsoft Certified AI Transformation Leader<br>Tableau Desktop Certified Associate</p></div>
+    </section>
   </main>
   <footer class="band contact" id="contact">
     <h2>Let’s talk</h2>
-    <p>Hiring for a role where data, AI and business strategy meet? I’d like to hear about it.</p>
-    <p><a class="btn light" href="mailto:samdeen@Alumni.ChicagoBooth.edu">Email me</a></p>
+    <div class="ask"><a class="btn" href="mailto:samdeen@Alumni.ChicagoBooth.edu">Email me</a>
+      <p>Hiring for a role where data, AI and business strategy meet? I’d like to hear about it.</p></div>
     <p class="links"><a href="mailto:samdeen@Alumni.ChicagoBooth.edu">samdeen@Alumni.ChicagoBooth.edu</a>
-      <a href="https://github.com/samdeen98">GitHub</a>
-      <span>Chicago, IL</span></p>
+      <a href="https://github.com/samdeen98">GitHub</a></p>
   </footer>
 </body>
 </html>
