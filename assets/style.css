@@ -89,7 +89,7 @@ h2 + .split{margin-top:clamp(36px,4.5vw,64px)}
 .big{font-size:clamp(19px,1.75vw,24px);line-height:1.4;margin-top:22px;max-width:27em}
 
 .story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(40px,8vw,140px);align-items:center;padding-top:0}
-.story img{display:block;width:100%;max-width:540px;height:auto;border-radius:8px}
+.story img{display:block;width:auto;height:290px;border-radius:8px}
 
 .rows{padding-bottom:0}
 .rows>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px clamp(40px,8vw,140px);padding:32px 0;border-top:1px solid #444}
